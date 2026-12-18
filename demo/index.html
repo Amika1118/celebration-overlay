@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overlay demo</title>
+<style>body{font:16px system-ui;background:#0b1020;color:#eef;padding:60px 20px;text-align:center}button,input{font:inherit;margin:4px;padding:8px 14px}</style>
+<h1>Seasonal overlay demo</h1>
+<div id="bar"></div>
+<p><button id="probe">Click-through test</button> <output id="count">0</output> <input aria-label="Type here" placeholder="Type here"></p>
+<p id="note"></p>
+<script src="../src/overlay.js"></script>
+<script>
+const overlay = createCelebrationOverlay({ showToggle: true });
+for (const name of ['snow','rain','confetti','balloons','fireworks','leaves','fireflies','embers','bubbles','meteors','off']) {
+  const b = document.createElement('button'); b.textContent = b.id = name;
+  b.onclick = () => name === 'off' ? overlay.off() : overlay.set(name);
+  bar.appendChild(b);
+}
+probe.onclick = () => count.value = +count.value + 1;
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) note.textContent = 'Reduced motion is on, so effects are disabled.';
+overlay.start();
+</script></html>
